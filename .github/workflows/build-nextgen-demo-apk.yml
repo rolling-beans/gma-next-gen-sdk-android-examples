@@ -24,10 +24,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Install Android SDK platform
-        run: sdkmanager "platforms;android-36"
+      - name: Ensure Android SDK platform 36 is available
+        run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [ ! -f "$SDK_DIR/platforms/android-36/android.jar" ]; then
+            "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36"
+          fi
+          test -f "$SDK_DIR/platforms/android-36/android.jar"
       - name: Assemble debug APK
         run: bash ./gradlew :app:assembleDebug --no-daemon --stacktrace
       - name: Record APK checksum
