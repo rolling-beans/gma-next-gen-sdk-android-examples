@@ -1,9 +1,9 @@
-name: Build Kotlin NextGenExample APK
+name: Build Kotlin NextGen Diagnostics APK
 
 on:
   push:
     branches:
-      - build/nextgen-demo-apk
+      - build/nextgen-diagnostic-apk
   workflow_dispatch:
 
 permissions:
@@ -33,11 +33,16 @@ jobs:
           test -f "$SDK_DIR/platforms/android-36/android.jar"
       - name: Assemble debug APK
         run: bash ./gradlew :app:assembleDebug --no-daemon --stacktrace
-      - name: Record APK checksum
-        run: sha256sum app/build/outputs/apk/debug/app-debug.apk
+      - name: Prepare and verify diagnostic APK
+        run: |
+          mkdir -p diagnostic-artifacts
+          cp app/build/outputs/apk/debug/app-debug.apk diagnostic-artifacts/nextgen-diagnostic-1.0-diag1-debug.apk
+          cd diagnostic-artifacts
+          unzip -tq nextgen-diagnostic-1.0-diag1-debug.apk
+          sha256sum nextgen-diagnostic-1.0-diag1-debug.apk | tee SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: NextGenExample-Kotlin-debug
-          path: kotlin/NextGenExample/app/build/outputs/apk/debug/app-debug.apk
+          name: NextGenExample-Diagnostic-debug
+          path: kotlin/NextGenExample/diagnostic-artifacts/
           if-no-files-found: error
           retention-days: 14
