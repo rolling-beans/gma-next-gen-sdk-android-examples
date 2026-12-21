@@ -1,5 +1,5 @@
 <resources>
-  <string name="app_name">nextgenexample</string>
+  <string name="app_name">NextGen Diagnostics</string>
   <string name="more_menu" translatable="false">More</string>
   <string name="ad_inspector">Ad inspector</string>
   <string name="privacy_settings">Privacy settings</string>
