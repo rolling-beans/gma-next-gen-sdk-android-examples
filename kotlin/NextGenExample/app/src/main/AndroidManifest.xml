@@ -19,7 +19,6 @@
     <activity
         android:name=".SplashActivity"
         android:exported="true"
-        android:noHistory="true"
         android:theme="@style/Theme.NextGenExample">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
@@ -29,7 +28,7 @@
 
     <activity
         android:name=".MainActivity"
-        android:exported="true" />
+        android:exported="false" />
     <!-- Application ID is required for the UMP SDK. -->
     <meta-data
         android:name="com.google.android.gms.ads.APPLICATION_ID"
