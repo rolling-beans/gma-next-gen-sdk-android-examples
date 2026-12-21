@@ -8,12 +8,12 @@ android {
   compileSdk = 36
 
   defaultConfig {
-    applicationId = "com.example.nextgenexample"
+    applicationId = "com.example.nextgenexample.diagnostic"
     minSdk = 24
     multiDexEnabled = true
     targetSdk = 36
     versionCode = 1
-    versionName = "1.0"
+    versionName = "1.0-diag1"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
